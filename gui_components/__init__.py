@@ -36,7 +36,7 @@ __all__ = [
 
 # Package-level constants
 GUI_COMPONENTS_VERSION = "1.0.0"
-SUPPORTED_PLATFORMS = ["Windows", "Linux", "macOS"]
+SUPPORTED_PLATFORMS = ["Windows"]
 
 # Feature flags
 FEATURES = {
