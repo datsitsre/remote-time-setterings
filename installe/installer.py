@@ -722,6 +722,7 @@ The installer handles all dependencies automatically."""
                 self.log_message("Full installation: copying all components")
             else:
                 self.log_message("Server installation: copying essential components only")
+                files_to_copy.extend(support_files)
             
             # Always include support files
             files_to_copy.extend(support_files)
