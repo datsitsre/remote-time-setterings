@@ -802,10 +802,10 @@ Auto-start: {'Yes' if self.auto_start.get() else 'No'}"""
 
 
     def create_gui_server_launcher(self, install_dir):
-    """Create the GUI server launcher file with system tray support"""
-    try:
-        # Read the system tray-enabled server launcher content
-        launcher_content = '''#!/usr/bin/env python3
+        """Create the GUI server launcher file with system tray support"""
+        try:
+            # Read the system tray-enabled server launcher content
+            launcher_content = '''#!/usr/bin/env python3
 """
 Remote Time/Date Setter Pro - GUI Server Launcher with System Tray
 Professional GUI interface for server-only installations
@@ -988,25 +988,25 @@ if __name__ == "__main__":
         
         # For the actual implementation, copy the entire content from the 
         # server_launcher_with_tray artifact above
-        
-        # Write the server launcher file
-        launcher_path = os.path.join(install_dir, "server_launcher.py")
-        
-        # Read the complete content from the artifact above
-        with open(launcher_path, 'w', encoding='utf-8') as f:
-            # In practice, you would use the full content from server_launcher_with_tray
-            # This is a simplified version for demonstration
-            f.write(launcher_content)
-        
-        # Make executable on Unix-like systems
-        if platform.system() != "Windows":
-            os.chmod(launcher_path, 0o755)
-        
-        self.log_message("✅ Created GUI server launcher with system tray support")
-        
-    except Exception as e:
-        self.log_message(f"⚠️ Failed to create GUI server launcher: {e}")
-        raise
+            
+            # Write the server launcher file
+            launcher_path = os.path.join(install_dir, "server_launcher.py")
+            
+            # Read the complete content from the artifact above
+            with open(launcher_path, 'w', encoding='utf-8') as f:
+                # In practice, you would use the full content from server_launcher_with_tray
+                # This is a simplified version for demonstration
+                f.write(launcher_content)
+                
+                # Make executable on Unix-like systems
+                if platform.system() != "Windows":
+                    os.chmod(launcher_path, 0o755)
+                
+                self.log_message("✅ Created GUI server launcher with system tray support")
+                
+        except Exception as e:
+            self.log_message(f"⚠️ Failed to create GUI server launcher: {e}")
+            raise
 """
 Remote Time/Date Setter Pro - GUI Server Launcher
 Professional GUI interface for server-only installations
@@ -2242,11 +2242,12 @@ if __name__ == "__main__":
                 
             # On Windows, also create a batch file for easier execution
             if platform.system() == "Windows":
-                batch_content = f'''@echo off
-                    cd /d "{install_location}"
-                    python uninstaller.py
-                    pause
-                 '''
+                batch_content = (
+                    f'@echo off\n'
+                    f'cd /d "{install_location}" \n'
+                    f'python uninstaller.py\n'
+                    pause 
+                    '''
                 batch_path = os.path.join(install_location, "uninstall.bat")
                 with open(batch_path, 'w', encoding='utf-8') as f:
                         f.write(batch_content)

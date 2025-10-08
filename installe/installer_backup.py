@@ -820,7 +820,6 @@ Auto-start: {'Yes' if self.auto_start.get() else 'No'}"""
                 "networkscanner.py",
                 "requirements.txt",
                 "README.md"
-                "server_launcher.py"
             ]
             
             full_installation_files = [

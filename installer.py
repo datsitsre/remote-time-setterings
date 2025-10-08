@@ -692,8 +692,7 @@ The installer handles all dependencies automatically."""
             essential_files = [
                 "config.py",
                 "timeserver.py",
-                "requirements.txt",
-                "README.md"
+                "requirements.txt"
             ]
             
             # Full installation files
@@ -711,7 +710,6 @@ The installer handles all dependencies automatically."""
             support_files = [
                 "create_shortcuts.py",
                 "uninstall_shortcuts.py",
-                "installer.py"  # Include installer for reference
             ]
             
             # Determine which files to copy
@@ -760,7 +758,6 @@ The installer handles all dependencies automatically."""
                         else:
                             self.log_message(f"✗ Failed to verify copy of {file_name}")
                             skipped_count += 1
-                        
                     except Exception as e:
                         self.log_message(f"✗ Failed to copy {file_name}: {e}")
                         skipped_count += 1
