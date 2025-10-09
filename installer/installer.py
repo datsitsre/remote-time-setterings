@@ -1434,8 +1434,8 @@ def main():
             app.tray_icon.stop()
 
 if __name__ == "__main__":
-    main()
- '''
+        main()
+  '''
             
             launcher_path = os.path.join(install_dir, "server_launcher.py")
             with open(launcher_path, 'w', encoding='utf-8') as f:
