@@ -1,0 +1,3 @@
+installer_backup.py
+__pycache__/
+installer/gui_components/__pycache__/
