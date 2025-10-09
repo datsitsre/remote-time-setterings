@@ -143,17 +143,27 @@ class EventHandlersMixin:
         try:
             result = self.ntp_client.get_ntp_time(server)
             if result.get('status') == 'success':
-                self.ntp_time_label.config(text=result['formatted'],
-                                         fg=self.colors['success'])
-                if hasattr(self, 'global_status_label'):
-                    self.global_status_label.config(text=f"Connected to {result['server']}")
+                # Add safety check
+                if hasattr(self, 'ntp_time_label') and self.ntp_time_label:
+                    self.ntp_time_label.config(text=result['formatted'],
+                                            fg=self.colors['success'])
+                
+                self.update_status(f"Connected to {result['server']}", self.colors['success'])
+                
+                # Notify via system tray
+                if hasattr(self, 'icon_manager') and self.icon_manager:
+                    self.icon_manager.show_notification(
+                        "NTP Sync",
+                        f"Time fetched from {result['server']}"
+                    )
             else:
-                self.ntp_time_label.config(text="Sync Failed",
-                                         fg=self.colors['error'])
+                if hasattr(self, 'ntp_time_label') and self.ntp_time_label:
+                    self.ntp_time_label.config(text="Sync Failed",
+                                            fg=self.colors['error'])
                 messagebox.showerror("Error", result.get('message', 'Unknown error'))
         except Exception as e:
             messagebox.showerror("Error", str(e))
-    
+        
     def set_time_on_selected(self):
         """Set time on the selected device from scan results"""
         selection = self.scan_tree.selection()

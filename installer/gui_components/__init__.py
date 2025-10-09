@@ -15,7 +15,7 @@ from .server_tab import ServerTabMixin
 from .copyright_tab import CopyrightTabMixin
 from .event_handlers import EventHandlersMixin
 from .utils import UtilsMixin
-from .system_tray import SystemTrayMixin
+#from .system_tray import SystemTrayMixin
 from .taskbar_system import TaskbarAndTrayIconManager
 
 # Version information
