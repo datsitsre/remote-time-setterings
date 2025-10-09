@@ -16,7 +16,7 @@ class InstallerGUIBase:
         self.root = root
 
          # CRITICAL: Set icon FIRST, before any other window configuration
-        self.set_window_icon()
+        #self.set_window_icon()
         self.root.title("Remote Time/Date Setter Pro - Installer")
         self.root.geometry("700x600")
         self.root.minsize(650, 550)

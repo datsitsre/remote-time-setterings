@@ -44,7 +44,7 @@ class ShortcutManager:
             desktop = winshell.desktop()
             programs = winshell.programs()
             
-            if self.install_type.get() == "server":
+            if self.gui.install_type.get() == "server":
                 script_name = "server_launcher.py"
                 app_name = "Remote Time Setter Pro (Server)"
             else:

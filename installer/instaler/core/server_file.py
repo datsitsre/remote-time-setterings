@@ -650,7 +650,7 @@ if __name__ == "__main__":
                         "gui": True,
                         "system_tray": True,
                         "network_scanner": False,
-                        "auto_start": self.auto_start.get()
+                        "auto_start": self.gui.auto_start.get()
                     }
                 }
                 

@@ -49,26 +49,30 @@ from gui_components.copyright_tab import CopyrightTabMixin
 from gui_components.event_handlers import EventHandlersMixin
 from gui_components.utils import UtilsMixin
 from gui_components.system_tray import SystemTrayMixin
+from gui_components.taskbar_system import TaskbarAndTrayIconManager
 
 class TimeSetterGUI(UISetupMixin, ClientTabMixin, NTPTabMixin, 
                     ScannerTabMixin, ServerTabMixin, CopyrightTabMixin, 
-                    EventHandlersMixin, UtilsMixin, SystemTrayMixin):
+                    EventHandlersMixin, UtilsMixin, SystemTrayMixin, TaskbarAndTrayIconManager):
     """Enhanced GUI for the time setter application with light blue theme"""
     
     def __init__(self, root):
         self.root = root
 
-        self.set_window_icon()
+        self.icon_manager = TaskbarAndTrayIconManager(root)
+        self.icon_manager.setup_complete_icons()
 
+        #Store reference for tay menu callbacks
+        self.icon_manager.parent_gui = self
 
         self.root.title("Remote Time/Date Setter Pro")
         self.root.minsize(480, 660)
         self.root.resizable(False, False)
         
         # Initialize system tray settings
-        self.minimize_on_close = False
-        self.tray_icon = None
-        self.tray_thread = None
+        #self.minimize_on_close = False
+        #self.tray_icon = self.icon_manager.tray_icon
+        #self.tray_thread = None
         
         # Configure root window grid for auto-adjustment
         self.root.grid_rowconfigure(0, weight=1)
@@ -149,6 +153,14 @@ class TimeSetterGUI(UISetupMixin, ClientTabMixin, NTPTabMixin,
         
         # Create status bar (only once)
         self.create_status_bar(root)
+
+        # Update tray menu callbacks
+        #self.update_tray_callbacks()
+
+        # Setup window close handler
+        self.root.protocol("WM_DELETE_WINDOW", self.on_window_close)
+
+        # Setup window close handler
         
         # Setup system tray (this will handle the menu and tray icon)
         if PYSTRAY_AVAILABLE:
@@ -160,7 +172,8 @@ class TimeSetterGUI(UISetupMixin, ClientTabMixin, NTPTabMixin,
         else:
             self.status_label.config(text="Ready - Install pystray for system tray support")
 
-        self.root.after(200, self.apply_all_icon_fixes)
+        #self.root.after(200, self.apply_all_icon_fixes)
+        self.root.after(200, self.apply_final_icon_fixes)
     
     def setup_all_tabs(self):
         """Setup all application tabs"""
@@ -188,7 +201,98 @@ class TimeSetterGUI(UISetupMixin, ClientTabMixin, NTPTabMixin,
         self.copyright_tab = Frame(self.notebook, bg=self.colors['bg_secondary'])
         self.notebook.add(self.copyright_tab, text="   About   ")
         self.setup_copyright_ui()
+
+    '''    
+    def update_tray_callbacks(self):
+        """Update tray menu callbacks to use GUI methods"""
+        if not hasattr(self, 'icon_manager') or not self.icon_manager.tray_icon:
+            return
+        
+        # Replace tray callbacks with actual GUI methods
+        self.icon_manager.tray_set_time = lambda icon=None, item=None: self.tray_action_set_time()
+        self.icon_manager.tray_ntp_sync = lambda icon=None, item=None: self.tray_action_ntp_sync()
+        self.icon_manager.tray_toggle_server = lambda icon=None, item=None: self.tray_action_toggle_server()
     
+    def tray_action_set_time(self):
+        """Switch to Set Time tab from tray"""
+        self.icon_manager.show_window()
+        self.root.after(100, lambda: self.notebook.select(0))
+    
+    def tray_action_ntp_sync(self):
+        """Switch to NTP Sync tab from tray"""
+        self.icon_manager.show_window()
+        self.root.after(100, lambda: self.notebook.select(1))
+    
+    def tray_action_toggle_server(self):
+        """Toggle server from tray"""
+        self.root.after(0, self.toggle_server)
+    
+    def on_window_close(self):
+        """Handle window close event"""
+        if self.minimize_on_close and PYSTRAY_AVAILABLE:
+            self.icon_manager.hide_window()
+            if hasattr(self.icon_manager, 'tray_icon') and self.icon_manager.tray_icon:
+                try:
+                    self.icon_manager.tray_icon.notify(
+                        "Minimized to Tray",
+                        "Application is running in the background"
+                    )
+                except:
+                    pass
+        else:
+            response = messagebox.askyesno(
+                "Exit Application",
+                "Are you sure you want to exit?"
+            )
+            if response:
+                self.quit_application()
+    
+    def quit_application(self):
+        """Quit the application completely"""
+        try:
+            # Stop server if running
+            if hasattr(self, 'server') and self.server and self.server.running:
+                self.server.stop_server()
+            
+            # Stop tray icon
+            if hasattr(self, 'icon_manager') and self.icon_manager.tray_icon:
+                self.icon_manager.tray_icon.stop()
+            
+            # Destroy window
+            self.root.quit()
+            self.root.destroy()
+        except:
+            sys.exit(0)  
+    '''    
+    
+    def apply_final_icon_fixes(self):
+        """Apply final icon fixes after window is fully loaded"""
+        try:
+            self.root.update()
+            self.root.update_idletasks()
+            
+            # Force taskbar icon one more time
+            if hasattr(self, 'icon_manager'):
+                self.icon_manager.force_taskbar_icon()
+            
+            # Update status
+            if PYSTRAY_AVAILABLE and self.icon_manager.tray_icon:
+                self.update_status("Ready - System tray enabled", self.colors['success'])
+            else:
+                self.update_status("Ready", self.colors['success'])
+            
+            print("✓ All icon fixes applied")
+        except Exception as e:
+            print(f"Error applying final icon fixes: {e}") 
+   
+    def update_status(self, message, color=None):
+        """Update status label"""
+        if hasattr(self, 'status_label') and self.status_label:
+            self.status_label.config(text=message)
+            if color:
+                self.status_label.config(fg='white')
+        else:
+            print(f"Status: {message}") 
     
     # Core application methods
     def start_network_scan(self):
@@ -669,4 +773,4 @@ class TimeSetterGUI(UISetupMixin, ClientTabMixin, NTPTabMixin,
             
             print("✓ All icon fixes applied")
         except Exception as e:
-            print(f"Error applying icon fixes: {e}")
+           print(f"Error applying icon fixes: {e}")

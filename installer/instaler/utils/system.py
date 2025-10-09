@@ -12,7 +12,7 @@ class SystemManager:
     def __init__(self, gui_instance):
         self.gui = gui_instance
     
-    def setup__auto_start(self, install_dir):
+    def setup_auto_start(self, install_dir):
         """Setup Windows auto-start via registry"""
         try:
             import winreg
