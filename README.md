@@ -23,15 +23,7 @@ A comprehensive GUI application for remote time and date synchronization across 
 ```bash
 git clone https://github.com/HashcomGhana/dtc-time-sync.git 
 cd remote-time-setter-pro
-```
-
-2. Create a virtual environment (recommended):
-```bash
-python -m venv venv
-# On Windows:
-venv\Scripts\activate
-# On Linux/macOS:
-source venv/bin/activate
+python3 installer/installer.py
 ```
 
 3. Install required dependencies:
@@ -58,18 +50,30 @@ project_root/
 ├── ntptimesync.py           # NTP synchronization module
 ├── ntpclient.py             # NTP client module
 ├── getremote.py             # Remote time getter
-│
-└── gui_components/          # GUI components package
+└── installer/               # Installer Folder
     ├── __init__.py          # Package initializer
-    ├── ui_setup.py          # UI setup and styling
-    ├── client_tab.py        # Client tab UI
-    ├── ntp_tab.py           # NTP tab UI
-    ├── scanner_tab.py       # Network scanner tab UI
-    ├── server_tab.py        # Server mode tab UI
-    ├── copyright_tab.py     # About/Copyright tab UI
-    ├── event_handlers.py    # Event handler methods
-    ├── utils.py             # Utility methods
-    └── system_tray.py       # System tray functionality
+    ├── getremote.py     
+    ├── ntpclient.py     
+    ├── networkscannerpy     # Network scanner
+    ├── timeclient.py        # Server mode tab UI
+    ├── timeserver.py     # About/Copyright tab UI
+    ├── timesettergui.py    # Event handler methods
+    └── instaler/          # GUI components package
+    └── core/              # Core installation files
+    └── gui_test/              # Core installation files
+    └── utils/              # Core installation files
+    └── gui_components/          # GUI components package
+         ├── __init__.py          # Package initializer
+         ├── __init__.py          # Package initializer
+         ├── ui_setup.py          # UI setup and styling
+         ├── client_tab.py        # Client tab UI
+         ├── ntp_tab.py           # NTP tab UI
+         ├── scanner_tab.py       # Network scanner tab UI
+         ├── server_tab.py        # Server mode tab UI
+         ├── copyright_tab.py     # About/Copyright tab UI
+         ├── event_handlers.py    # Event handler methods
+         ├── utils.py             # Utility methods
+         └── system_tray.py       # System tray functionality
 ```
 
 ## Usage
@@ -113,7 +117,7 @@ python main.py
 Edit `config.py` to modify default settings:
 
 ```python
-SERVER_PORT = 8123  # Default port for time server
+SERVER_PORT = 50908  # Default port for time server
 ```
 
 ## Security Considerations
@@ -140,7 +144,6 @@ SERVER_PORT = 8123  # Default port for time server
 3. **NTP synchronization fails**
    - Check your internet connection
    - Try a different NTP server
-   - Verify firewall allows NTP traffic (UDP port 123)
 
 ## Development
 
@@ -159,6 +162,7 @@ The application uses a modular architecture with GUI components separated into m
 ## License
 
 This project is licensed under the MIT License - see the LICENSE file for details.
+The software is owned by Hashcom Ghana Limited
 
 ## Acknowledgments
 
@@ -169,4 +173,4 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 
 **Version**: 1.0.0  
-**Last Updated**: August 2025
+**Last Updated**: October 2025
